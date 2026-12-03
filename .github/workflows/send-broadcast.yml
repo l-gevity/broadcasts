@@ -141,7 +141,7 @@ jobs:
                   SENDER_ADDRESS: ${{ vars.SENDER_ADDRESS }}
                   REPLY_TO_ADDRESS: ${{ vars.REPLY_TO_ADDRESS }}
                   # Full URL of the profile page where opted-in members can
-                  # toggle off marketing consent (e.g. https://l-gevity.nl/profile.html#marketing).
+                  # toggle off marketing consent (e.g. https://labwerk.nl/profile.html#marketing).
                   # Same value for every recipient — that's what enables BCC batching.
                   UNSUBSCRIBE_URL: ${{ vars.UNSUBSCRIBE_URL }}
                   REPO_FULL_NAME: ${{ github.repository }}

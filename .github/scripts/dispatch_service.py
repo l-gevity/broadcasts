@@ -88,7 +88,7 @@ def build_plain_text_service(fm: dict, body_md: str) -> str:
         f"{fm.get('subject', '')}\n\n"
         f"{body_md.strip()}\n\n"
         "--\n"
-        "Je ontvangt deze e-mail omdat je een L-GEVITY-account hebt. "
+        "Je ontvangt deze e-mail omdat je een LABWERK-account hebt. "
         "Dit is een eenmalige service-mededeling — geen marketing.\n"
     )
 
@@ -100,7 +100,7 @@ def main() -> None:
     ext_app_id = env("EXT_APP_ID")
     acs_endpoint = env("ACS_ENDPOINT")
     sender_address = env("SENDER_ADDRESS")
-    sender_display_name = env("SENDER_DISPLAY_NAME", required=False, default="L-GEVITY")
+    sender_display_name = env("SENDER_DISPLAY_NAME", required=False, default="LABWERK")
     reply_to = env("REPLY_TO_ADDRESS")
     repo = env("REPO_FULL_NAME")
     ref = env("REF")

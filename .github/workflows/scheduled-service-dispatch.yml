@@ -99,8 +99,8 @@ jobs:
                   ACS_TOKEN: ${{ steps.acs.outputs.token }}
                   EXT_APP_ID: ${{ vars.EXT_APP_ID }}
                   ACS_ENDPOINT: ${{ vars.ACS_ENDPOINT }}
-                  SENDER_ADDRESS: broadcasts@mail.l-gevity.nl
-                  SENDER_DISPLAY_NAME: L-GEVITY
+                  SENDER_ADDRESS: broadcasts@labwerk.nl
+                  SENDER_DISPLAY_NAME: LABWERK
                   REPLY_TO_ADDRESS: ${{ vars.REPLY_TO_ADDRESS }}
                   REPO_FULL_NAME: ${{ github.repository }}
                   REF: ${{ github.ref_name }}
