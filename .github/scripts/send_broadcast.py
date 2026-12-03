@@ -7,7 +7,7 @@ All configuration comes from env vars set by the workflow:
   REPO_FULL_NAME, REF, FILES (newline-separated paths)
 
 Unsubscribe model: the footer link points to the profile page
-(`UNSUBSCRIBE_URL`, e.g. https://l-gevity.nl/profile.html#marketing). Opt-in
+(`UNSUBSCRIBE_URL`, e.g. https://labwerk.nl/profile.html#marketing). Opt-in
 already requires login (the profile-page toggle is the only opt-in surface),
 so requiring login to opt out is symmetric with consent under GDPR Recital 32.
 The same URL is used for every recipient, which is what enables BCC batching
@@ -130,7 +130,7 @@ def build_plain_text(fm: dict, body_md: str, unsubscribe_url: str) -> str:
     return (
         f"{fm.get('subject', '')}\n\n"
         f"{body_md.strip()}\n\n"
-        f"--\nJe ontvangt deze e-mail omdat je je hebt aangemeld voor updates van L-GEVITY.\n"
+        f"--\nJe ontvangt deze e-mail omdat je je hebt aangemeld voor updates van LABWERK.\n"
         f"Afmelden: {unsubscribe_url}\n"
     )
 

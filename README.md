@@ -1,6 +1,6 @@
 # l-gevity/broadcasts
 
-Newsletter / broadcast content for L-GEVITY members.
+Newsletter / broadcast content for LABWERK members.
 
 ## Contract
 
@@ -23,8 +23,8 @@ Newsletter / broadcast content for L-GEVITY members.
 
 | Folder        | Purpose                                                             | Sender                                                                                 | Audience                                                                | Trigger                                                                                        |
 | ------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `broadcasts/` | Marketing newsletters — opt-in only                                 | `broadcasts@mail.l-gevity.nl`                                                          | Members with `marketingOptInAt` set                                     | `send-broadcast.yml` on push (BCC-batched)                                                     |
-| `service/`    | Transactional service announcements (e.g. "we added a new feature") | `broadcasts@mail.l-gevity.nl` (shared with marketing — see DECISIONS.md for rationale) | All enabled members with email, under the existing service relationship | `dispatch-service.yml` manually, or `scheduled-service-dispatch.yml` when `scheduledAt` is due |
+| `broadcasts/` | Marketing newsletters — opt-in only                                 | `broadcasts@labwerk.nl`                                                          | Members with `marketingOptInAt` set                                     | `send-broadcast.yml` on push (BCC-batched)                                                     |
+| `service/`    | Transactional service announcements (e.g. "we added a new feature") | `broadcasts@labwerk.nl` (shared with marketing — see DECISIONS.md for rationale) | All enabled members with email, under the existing service relationship | `dispatch-service.yml` manually, or `scheduled-service-dispatch.yml` when `scheduledAt` is due |
 
 Service announcements MUST be genuine service-relationship communications,
 not marketing dressed up as service. When in doubt, default to `broadcasts/`
@@ -39,7 +39,7 @@ Create `broadcasts/YYYY-MM-DD-slug.md`:
 ---
 subject: Your subject line — visible in mail clients
 preheader: One-line preview text shown next to the subject in inboxes
-from: L-GEVITY Broadcasts
+from: LABWERK Broadcasts
 ---
 
 # Heading
@@ -58,9 +58,9 @@ broadcast, plus `kind: transactional`:
 
 ```markdown
 ---
-subject: "L-GEVITY: nieuwe nieuwsbrief — opt-in indien gewenst"
+subject: "LABWERK: nieuwe nieuwsbrief — opt-in indien gewenst"
 preheader: One-line preview shown next to the subject in inboxes
-from: L-GEVITY <broadcasts@mail.l-gevity.nl>
+from: LABWERK <broadcasts@labwerk.nl>
 kind: transactional
 # Optional scheduled send time. Must include timezone offset.
 # scheduledAt: '2026-06-04T15:00:00+02:00'
@@ -90,7 +90,7 @@ gh workflow run dispatch-service.yml --repo l-gevity/broadcasts \
 The dispatcher (`.github/scripts/dispatch_service.py`) fetches the file,
 validates `kind: transactional` in frontmatter (safety guard), queries
 Graph for all enabled members with email, and sends per-recipient (no BCC)
-from `broadcasts@mail.l-gevity.nl` (the same sender as marketing, by
+from `broadcasts@labwerk.nl` (the same sender as marketing, by
 design — see DECISIONS.md "Single sender for both channels"). Defaults are
 dry-run; you must pass `-f confirm=true` to actually send. Dry-run logs show
 counts only, not recipient addresses.
@@ -194,9 +194,9 @@ in the main repo. For the original design discussion, see
 
 ## Unsubscribe
 
-Marketing emails (`broadcasts/`) carry a footer link to the L-GEVITY
+Marketing emails (`broadcasts/`) carry a footer link to the LABWERK
 profile page (`UNSUBSCRIBE_URL`, typically
-`https://l-gevity.nl/profile.html#marketing`). The recipient logs in (if
+`https://labwerk.nl/profile.html#marketing`). The recipient logs in (if
 not already authenticated) and toggles off the same
 `<l-gevity-marketing-opt-in>` switch they used to opt in. There is no
 per-recipient token, no SWA `/api/unsubscribe` call in the new flow, and no
