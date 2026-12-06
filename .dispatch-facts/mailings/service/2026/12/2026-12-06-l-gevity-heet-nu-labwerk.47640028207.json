@@ -1,0 +1,12 @@
+{
+  "createdAt": "2026-12-06T10:49:41Z",
+  "mailKind": "service",
+  "schema": "l-gevity.broadcasts.mailing-fact.v1",
+  "sendWindow": {
+    "endedAt": "2026-12-06T10:49:41Z",
+    "startedAt": "2026-12-06T10:44:30Z"
+  },
+  "sourceFilePath": "service/2026-12-06-l-gevity-heet-nu-labwerk.md",
+  "submittedCount": 179,
+  "workflowRunId": "47640028207"
+}
