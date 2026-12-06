@@ -33,6 +33,7 @@ import markdown as md
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from send_broadcast import (  # noqa: E402
+    assert_no_blocked_domains,
     build_email_html,
     env,
     parse_broadcast,
@@ -147,6 +148,7 @@ def main() -> None:
     # branches on `kind` to suppress the marketing-style unsubscribe line.
     html = build_email_html(rendered_body, fm, "")
     text = build_plain_text_service(fm, body_md)
+    assert_no_blocked_domains(str(path), subject, str(fm.get("preheader", "")), html, text)
 
     recipients = members[:limit] if limit else members
     if limit:
