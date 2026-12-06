@@ -50,6 +50,13 @@ MAILING_FACTS_DIR = REPO_ROOT / ".dispatch-facts" / "mailings"
 # frontmatter cannot override them.
 RESERVED_TEMPLATE_KEYS = frozenset({"body", "unsubscribe_url"})
 
+# Domains that must never appear in an outbound mail, linked or as plain text:
+# spam filters score every domain they find. l-gevity.nl is listed on the
+# Spamhaus DBL (2026-12-06), which sent the LABWERK announcement to spam and
+# got it rejected outright by one provider. Extend via BLOCKED_DOMAINS
+# (comma-separated) without a code change.
+DEFAULT_BLOCKED_DOMAINS = ("l-gevity.nl",)
+
 _jinja_env: Environment | None = None
 
 
@@ -73,6 +80,32 @@ def env(name: str, *, required: bool = True, default: str = "") -> str:
     if required and not val:
         sys.exit(f"ERROR: required env var {name} is not set")
     return val
+
+
+def blocked_domains() -> tuple[str, ...]:
+    extra = os.environ.get("BLOCKED_DOMAINS", "")
+    names = [d.strip().lower() for d in extra.split(",") if d.strip()]
+    return tuple(dict.fromkeys([*DEFAULT_BLOCKED_DOMAINS, *names]))
+
+
+def find_blocked_domains(*texts: str) -> list[str]:
+    """Blocked domains (or their subdomains) found anywhere in the texts."""
+    found = []
+    for domain in blocked_domains():
+        pattern = re.compile(rf"(?<![a-z0-9-]){re.escape(domain)}(?![a-z0-9-])", re.IGNORECASE)
+        if any(pattern.search(text) for text in texts):
+            found.append(domain)
+    return found
+
+
+def assert_no_blocked_domains(label: str, *texts: str) -> None:
+    """Stop before any send, dry-run included, when a blocked domain appears."""
+    found = find_blocked_domains(*texts)
+    if found:
+        sys.exit(
+            f"ERROR: {label} mentions blocked domain(s) {', '.join(found)}. "
+            "Remove every mention, linked or plain text: they send the mail to spam."
+        )
 
 
 def utc_now_iso() -> str:
@@ -281,6 +314,7 @@ def main() -> None:
         # body variation in a single send call.
         html = build_email_html(rendered_body, fm, unsubscribe_url)
         text = build_plain_text(fm, body_md, unsubscribe_url)
+        assert_no_blocked_domains(str(path), subject, str(fm.get("preheader", "")), html, text)
 
         total = len(recipients)
         sent = 0

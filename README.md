@@ -70,6 +70,12 @@ Markdown body. Same conventions as a broadcast — Markdown features, image
 rewriting — but rendered and dispatched by `dispatch-service.yml`, not by
 `send-broadcast.yml`. The path filter on `broadcasts/**/*.md` ensures
 files under `service/` never trigger an auto-send.
+
+Never mention `l-gevity.nl`, linked or as plain text, in any mail: the domain
+is on the Spamhaus DBL and every mention sends the mail to spam. Both senders
+stop before sending, dry-run included, when the subject, preheader or rendered
+body contains a blocked domain (`assert_no_blocked_domains` in
+`.github/scripts/send_broadcast.py`; extra domains via `BLOCKED_DOMAINS`).
 ```
 
 To send immediately, dispatch the workflow manually from your terminal:
