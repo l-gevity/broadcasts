@@ -1,14 +1,38 @@
 ---
-subject: 'Nieuw bij LABWERK: de Model-tab vernieuwd, en een thuistest'
-preheader: 'Je meetwaarden in één rapport per lichaamssysteem, en met de Zelftest Fitheid meet je thuis je balans, kracht en conditie.'
+subject: 'Nieuw bij LABWERK: een thuistest, en de Model-tab vernieuwd'
+preheader: 'Met de Zelftest Fitheid meet je thuis je balans, kracht en conditie, en je meetwaarden staan in één rapport per lichaamssysteem.'
 from: LABWERK <broadcasts@labwerk.nl>
 kind: transactional
 ---
 
 Hallo,
 
-Er zijn twee dingen bijgekomen: een nieuwe weergave van je meetwaarden op de
-Model-tab, en een thuistest voor beweging en fitheid.
+Er zijn twee dingen bijgekomen: een thuistest voor beweging en fitheid, en een
+nieuwe weergave van je meetwaarden op de Model-tab.
+
+## Nieuw: de Zelftest Fitheid
+
+Meet thuis je balans, kracht en conditie. Ontdek wat je wilt oefenen om te
+blijven sporten of dagelijkse dingen zelf te blijven doen.
+
+De **Zelftest Fitheid** heeft drie blokken:
+
+- **Beweging** (9 tests): hoe soepel, stabiel en gecontroleerd je beweegt, met
+  onder meer een diepe squat, op één been staan en zitten-opstaan.
+- **Fitheid** (5 tests): kracht en conditie, met onder meer opdrukken,
+  knijpkracht, de Coopertest en je rusthartslag.
+- **Lichaam** (8 metingen): lengte, gewicht, middel- en heupomtrek en
+  beenlengte, en als je wilt je bloeddruk en vetpercentage.
+
+Bij elke test staat uitleg, bij de meeste bewegingstests ook een video. Je
+kiest zelf welke tests je doet, en het kan ook bij je fysio, huisarts of
+sportschool. Je scores komen op de tabs Fysio en Fitness, en vullen fitness en
+bewegingskwaliteit op de Model-tab.
+
+De test kost eenmalig €15. Daarna heb je 30 dagen om te meten. Op de pagina
+zie je eerst een voorbeeldtest met video.
+
+**[Bekijk de Zelftest Fitheid](https://labwerk.nl/fitness-self-test.html)**
 
 ## De Model-tab is opnieuw opgezet
 
@@ -41,28 +65,6 @@ is geen persoonlijke kans en geen oordeel over een orgaan. Vragen over je
 uitslag bespreek je met je arts.
 
 **[Bekijk de Model-tab](https://labwerk.nl/analytics.html)**
-
-## Nieuw: de Zelftest Fitheid
-
-Je bloed laat je af en toe prikken. Hoe je beweegt, hoe sterk en hoe fit je
-bent, meet je nu thuis met de **Zelftest Fitheid**:
-
-- **Beweging** (9 tests): hoe soepel, stabiel en gecontroleerd je beweegt, met
-  onder meer een diepe squat, op één been staan en zitten-opstaan.
-- **Fitheid** (5 tests): kracht en conditie, met onder meer opdrukken,
-  knijpkracht, de Coopertest en je rusthartslag.
-- **Lichaam** (8 metingen): lengte, gewicht, middel- en heupomtrek en
-  beenlengte, en als je wilt je bloeddruk en vetpercentage.
-
-Bij elke test staat uitleg, bij de meeste bewegingstests ook een video. Je
-kiest zelf welke tests je doet, en het kan ook bij je fysio, huisarts of
-sportschool. Je scores komen op de tabs Fysio en Fitness, en vullen fitness en
-bewegingskwaliteit op de Model-tab.
-
-De test kost eenmalig €15. Daarna heb je 30 dagen om te meten. Op de pagina
-zie je eerst een voorbeeldtest met video.
-
-**[Bekijk de Zelftest Fitheid](https://labwerk.nl/fitness-self-test.html)**
 
 Vragen of opmerkingen? Beantwoord deze mail.
 
